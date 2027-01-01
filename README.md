@@ -1,58 +1,75 @@
 # TaskFlow
 
-TaskFlow is a task management application built with Python, SQLAlchemy ORM, and PostgreSQL.
+**TaskFlow** is a task management application developed with Python, SQLAlchemy ORM, and PostgreSQL.
+
+The project demonstrates database management, ORM relationships, and basic backend application functionality.
 
 ## Features
 
 - Manage users and their tasks.
-- Display tasks for the selected user.
+- Display tasks belonging to a selected user.
 - Mark tasks as completed.
-- Save task changes in PostgreSQL.
-- Connect users with tasks using a One-to-Many relationship.
-- Organize tasks with tags using a Many-to-Many relationship.
-- Prevent duplicate user emails and tag names.
+- Persist task changes in PostgreSQL.
+- Implement One-to-Many relationships between users and tasks.
+- Implement Many-to-Many relationships between tasks and tags.
+- Prevent duplicate user emails and tag names using UNIQUE constraints.
+- Organize tasks using tags.
 
 ## Technologies
 
 - Python 3.10+
-- PostgreSQL
-- SQLAlchemy 2.0
-- psycopg2
-
-## Requirements
-
-- Python 3.10+
 - PostgreSQL 14+
-- SQLAlchemy
+- SQLAlchemy 2.0
 - psycopg2-binary
+- Git and GitHub
+
+## Project Structure
+
+```text
+TaskFlow/
+├── .gitignore
+├── db.py
+├── models.py
+├── main.py
+├── seed.py
+├── add_tags.py
+├── show_tags.py
+├── requirements.txt
+└── README.md
+```
 
 ## Installation
 
-Clone or download the project.
+### 1. Clone the repository
 
-Create a virtual environment:
+```bash
+git clone https://github.com/harutyunyankam404-stack/TaskFlow.git
+cd TaskFlow
+```
+
+### 2. Create a virtual environment
 
 ```bash
 python3 -m venv .venv
 ```
 
-Activate it:
+### 3. Activate the virtual environment
 
 ```bash
 source .venv/bin/activate
 ```
 
-Install dependencies:
+### 4. Install dependencies
 
 ```bash
-pip install SQLAlchemy psycopg2-binary
+pip install -r requirements.txt
 ```
 
 ## Database Setup
 
-Create a PostgreSQL database named `taskflow_db`.
-
-Configure the database connection in `db.py` using your PostgreSQL credentials.
+1. Install and start PostgreSQL.
+2. Create a database named `taskflow_db`.
+3. Configure the database connection in `db.py` using your PostgreSQL credentials.
 
 Create the database tables:
 
@@ -62,39 +79,44 @@ python -c 'from db import Base, engine; import models; Base.metadata.create_all(
 
 ## Run the Application
 
-From the project directory, run:
+Start the application:
 
 ```bash
 python main.py
 ```
 
-## Project Structure
-
-```text
-taskflow/
-├── .venv/
-├── db.py
-├── models.py
-├── main.py
-├── seed.py
-├── add_tags.py
-├── show_tags.py
-└── README.md
-```
-
 ## Database Models
 
-- **User**: stores user information.
-- **Task**: stores tasks belonging to users.
-- **Tag**: stores task labels.
-- **task_tags**: association table connecting tasks and tags.
+The project contains three main models:
 
-## Relationships
+- **User** – stores user information.
+- **Task** – stores tasks and their completion status.
+- **Tag** – stores task categories or labels.
 
-- One User can have multiple Tasks.
-- One Task can have multiple Tags.
-- One Tag can belong to multiple Tasks.
+The `task_tags` association table connects tasks and tags.
+
+## Database Relationships
+
+### One-to-Many
+
+One user can have multiple tasks.
+
+### Many-to-Many
+
+- One task can have multiple tags.
+- One tag can belong to multiple tasks.
+
+## Learning Objectives
+
+This project demonstrates practical knowledge of:
+
+- Python programming.
+- SQLAlchemy ORM.
+- PostgreSQL database integration.
+- Database relationships.
+- CRUD operations.
+- Git and GitHub version control.
 
 ## Author
 
-TaskFlow project developed as a Python and SQLAlchemy ORM learning project.
+Developed as a Python Backend and SQLAlchemy ORM learning project.
